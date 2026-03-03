@@ -1,0 +1,48 @@
+﻿@{
+    ViewData["Title"] = "Stock Entry";
+}
+
+<div class="container mt-4">
+    <h3>Laptop Stock Entry</h3>
+
+    <input type="text" id="BrandName" class="form-control mb-2" placeholder="Brand Name" />
+    <input type="text" id="Model" class="form-control mb-2" placeholder="Model" />
+    <input type="number" id="StockQty" class="form-control mb-2" placeholder="Stock Quantity" />
+    <input type="number" id="Price" class="form-control mb-2" placeholder="Price" />
+    <input type="date" id="CreatedDate" class="form-control mb-2" />
+
+    <button class="btn btn-success" onclick="SaveStock()">Save</button>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    function SaveStock() {
+
+        var brand = $("#BrandName").val();
+        var model = $("#Model").val();
+        var qty = $("#StockQty").val();
+        var price = $("#Price").val();
+        var date = $("#CreatedDate").val();
+
+        if (brand == "" || model == "" || qty == "" || price == "" || date == "") {
+            alert("All fields are required");
+            return;
+        }
+
+        $.ajax({
+            url: '/Stock/SaveStock',
+            type: 'POST',
+            data: {
+                BrandName: brand,
+                Model: model,
+                StockQty: qty,
+                Price: price,
+                CreatedDate: date
+            },
+            success: function (response) {
+                alert(response);
+            }
+        });
+    }
+</script>
